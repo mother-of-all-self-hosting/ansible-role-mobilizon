@@ -86,6 +86,7 @@
               {{ mobilizon_container_network }}
           register: mobilizon_network_deletion_result
           changed_when: mobilizon_container_network in mobilizon_network_deletion_result.stdout
+          failed_when: mobilizon_network_deletion_result.rc != 0 and 'not found' not in mobilizon_network_deletion_result.stderr
 
 - name: Check existence of Mobilizon local data path
   ansible.builtin.stat:
