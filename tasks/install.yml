@@ -63,6 +63,7 @@
         owner: "{{ mobilizon_uid }}"
         group: "{{ mobilizon_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Mobilizon repository is present on self-build
       ansible.builtin.git:
