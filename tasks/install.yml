@@ -118,6 +118,9 @@
     mode: "0644"
   register: mobilizon_systemd_service_result
 
+- name: Determine whether Mobilizon container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Mobilizon needs a restart
   ansible.builtin.set_fact:
     mobilizon_restart_necessary: >-
@@ -129,4 +132,5 @@
         or mobilizon_network_creation_result_ansible_module.changed | default(false)
         or mobilizon_network_creation_result_command.changed | default(false)
         or mobilizon_systemd_service_result.changed | default(false)
+        or mobilizon_container_stale | bool
       }}
