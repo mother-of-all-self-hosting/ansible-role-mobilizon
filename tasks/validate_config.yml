@@ -14,6 +14,8 @@
     - { "old": "mobilizon_container_port", "new": "mobilizon_container_http_port" }
     - { "old": "mobilizon_http_header_content_permission_policy", "new": "mobilizon_http_header_permissions_policy" }
     - { "old": "mobilizon_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "mobilizon_http_header_xss_protection", "new": "<removed> (deprecated; use mobilizon_http_header_content_security_policy instead)" }
+    - { "old": "mobilizon_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Mobilizon settings not defined
   ansible.builtin.fail:
